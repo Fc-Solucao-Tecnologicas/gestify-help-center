@@ -1,0 +1,103 @@
+---
+title: "Como conectar seu agente de IA ao Gestify"
+description: "Gere um token de acesso, instale a skill do Gestify e pergunte sobre sua agenda e seus relatórios direto no Claude Code, no OpenCode ou em outro agente."
+date: "2026-12-23"
+tags: ["inteligencia-artificial", "agentes", "integracoes"]
+---
+
+### O que você vai aprender
+
+Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
+
+- **Token de acesso:** a chave pessoal que identifica você. Também é chamada de PAT.
+- **Skill do Gestify:** um arquivo de instruções que ensina o agente a consultar o seu studio.
+
+### Antes de começar
+
+- O módulo **Assistente IA** precisa estar ativo no seu studio. Se ele não aparece no menu, fale com o suporte.
+- Você precisa de um agente que rode comandos no seu computador, como o **Claude Code** ou o **OpenCode**.
+- O agente vê o mesmo que você: o **Admin** consulta a agenda de todos e os relatórios, e o **Profissional**, só a própria agenda.
+- Os dados consultados, inclusive nomes de clientes, são enviados ao provedor de IA que o seu agente usa.
+
+### Passo a passo
+
+**1. Gere o token**
+
+1. No menu lateral, acesse **Assistente IA**.
+2. Clique em **Acesso para agentes**.
+3. Dê um nome que ajude a reconhecer o uso, como "Claude do escritório", e clique em **Gerar token**.
+4. Copie o token. Ele começa com `gst_` e **aparece uma única vez**.
+
+**2. Guarde o token no computador**
+
+Troque `cole_o_token_aqui` pelo seu token.
+
+No Mac, abra o Terminal e rode:
+
+```bash
+echo 'export GESTIFY_TOKEN="cole_o_token_aqui"' >> ~/.zshrc
+```
+
+No Linux:
+
+```bash
+echo 'export GESTIFY_TOKEN="cole_o_token_aqui"' >> ~/.bashrc
+```
+
+No Windows, abra o PowerShell e rode:
+
+```powershell
+setx GESTIFY_TOKEN "cole_o_token_aqui"
+```
+
+Depois, feche o terminal e abra de novo.
+
+**3. Instale a skill**
+
+A mesma pasta serve para o Claude Code e para o OpenCode.
+
+No Mac ou no Linux:
+
+```bash
+mkdir -p ~/.claude/skills/gestify && curl -fsSL https://ajuda.gestify.app.br/skills/gestify/SKILL.md -o ~/.claude/skills/gestify/SKILL.md
+```
+
+No Windows, pelo PowerShell:
+
+```powershell
+New-Item -ItemType Directory -Force "$HOME\.claude\skills\gestify"; curl.exe -fsSL https://ajuda.gestify.app.br/skills/gestify/SKILL.md -o "$HOME\.claude\skills\gestify\SKILL.md"
+```
+
+Usa outro agente? <a href="/skills/gestify/SKILL.md" download>Baixe o arquivo da skill</a> e adicione às instruções dele. Ele precisa conseguir acessar `api.gestify.app.br` e ler a variável `GESTIFY_TOKEN`.
+
+**4. Faça a primeira pergunta**
+
+Abra o agente e pergunte, por exemplo:
+
+- Quem são os clientes de hoje no Gestify e em que horário?
+- Quais horários livres a Ana tem na sexta para um corte?
+- Como foi o faturamento deste mês comparado ao anterior?
+
+### Resultado esperado
+
+O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**: ele não cria, altera nem cancela nada.
+
+### Cuide do seu token
+
+- Quem tiver o token vê os mesmos dados que você. **Não cole o token na conversa com a IA** nem envie por mensagem.
+- Use um token para cada agente. Assim, você revoga um sem parar os outros.
+- O token vale **60 dias** e não é renovado. Quando vencer, gere outro e repita o passo 2.
+- Perdeu o computador ou desconfia de uso indevido? Em **Acesso para agentes**, clique em **Revogar** e em **Confirmar**. O acesso para na hora.
+
+### Se algo não funcionar
+
+- **Token inválido (erro 401):** ele venceu, foi revogado ou foi copiado incompleto. Gere outro.
+- **Sem permissão nos relatórios (erro 403):** os relatórios são só para o perfil Admin.
+- **O agente não encontra o token:** feche e abra o terminal e o agente.
+- **O agente não usa a skill:** peça "use a skill do Gestify" e confira se o arquivo está na pasta do passo 3.
+
+### Dúvidas relacionadas
+
+- [Diferença entre Admin e Profissional](/equipe/admin-vs-profissional)
+- [O que são os módulos do Gestify e como usar](/modulos/modulos-do-gestify)
+- [Relatórios](/painel/relatorios)
