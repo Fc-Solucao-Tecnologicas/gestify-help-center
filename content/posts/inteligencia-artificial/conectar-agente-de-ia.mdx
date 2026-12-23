@@ -16,8 +16,8 @@ Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
 
 - O módulo **Assistente IA** precisa estar ativo no seu studio. Se ele não aparece no menu, fale com o suporte.
 - Você precisa de um agente que rode comandos no seu computador, como o **Claude Code** ou o **OpenCode**.
-- O agente vê o mesmo que você: o **Admin** consulta a agenda de todos e os relatórios, e o **Profissional**, só a própria agenda.
-- Os dados consultados, inclusive nomes de clientes, são enviados ao provedor de IA que o seu agente usa.
+- O agente vê o mesmo que você: o **Admin** consulta todos os dados do studio, e o **Profissional**, só a própria agenda e o próprio financeiro, além de serviços, equipe e estoque.
+- Os dados consultados, como nomes de clientes, valores e mensagens do atendimento, são enviados ao provedor de IA que o seu agente usa.
 
 ### Passo a passo
 
@@ -76,11 +76,14 @@ Abra o agente e pergunte, por exemplo:
 
 - Quem são os clientes de hoje no Gestify e em que horário?
 - Quais horários livres a Ana tem na sexta para um corte?
+- Quais clientes mais agendaram neste ano?
+- Quem não aparece há mais de 60 dias?
+- Quais conversas do atendimento estão sem resposta?
 - Como foi o faturamento deste mês comparado ao anterior?
 
 ### Resultado esperado
 
-O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**: ele não cria, altera nem cancela nada.
+O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**: ele não cria, altera nem cancela nada. CPF, telefone, e-mail e observações do cadastro não ficam disponíveis para o agente, mas as mensagens do atendimento aparecem como foram escritas.
 
 ### Cuide do seu token
 
@@ -92,7 +95,7 @@ O agente consulta o Gestify e responde com os dados do seu studio. O acesso é *
 ### Se algo não funcionar
 
 - **Token inválido (erro 401):** ele venceu, foi revogado ou foi copiado incompleto. Gere outro.
-- **Sem permissão nos relatórios (erro 403):** os relatórios são só para o perfil Admin.
+- **Sem permissão (erro 403):** clientes, atendimento e relatórios são só para o perfil Admin, e alguns dados dependem de módulos ativos.
 - **O agente não encontra o token:** feche e abra o terminal e o agente.
 - **O agente não usa a skill:** peça "use a skill do Gestify" e confira se o arquivo está na pasta do passo 3.
 
