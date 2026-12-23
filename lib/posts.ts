@@ -14,6 +14,7 @@ export const CATEGORIA_LABELS: Record<string, string> = {
   painel: "Painel e Relatórios",
   integracoes: "Integrações",
   modulos: "Módulos",
+  "inteligencia-artificial": "Inteligência Artificial",
 };
 
 export type PostMeta = {
