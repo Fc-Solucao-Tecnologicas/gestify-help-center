@@ -59,7 +59,7 @@ Campo sem tipo indicado é texto. Campos sim/não aceitam `true` ou `false`.
 - **clientes** (cadastro, com o último atendimento; só admin): `cliente`, `ativo`, `bairro`, `cidade`, `uf`, `cadastradoEm`, `mesCadastro`, `totalAgendamentos`, `ultimoAtendimento`. Números: `totalAgendamentos`; datas: `cadastradoEm`, `ultimoAtendimento`; sim/não: `ativo`
 - **servicos**: `servico`, `descricao`, `preco`, `duracaoMinutos`, `ativo`, `adicional`. Números: `preco`, `duracaoMinutos`; sim/não: `ativo`, `adicional`
 - **profissionais**: `profissional`, `ativo`. Sim/não: `ativo`
-- **lancamentos** (`tipo`: entrada, saida; `status`: pendente, efetuado, cancelado. Faturamento = entrada efetuada): `tipo`, `status`, `valor`, `categoria`, `cliente`, `servico`, `profissional`, `formaPagamento`, `origem`, `descricao`, `vencimento`, `mesVencimento`, `efetivacao`, `mesEfetivacao`. Números: `valor`; datas: `vencimento`, `efetivacao`
+- **lancamentos** (`tipo`: entrada, saida; `status`: pendente, efetuado, cancelado. Faturamento = entrada efetuada, somada pela data `entrouEm`, a mesma dos relatórios): `tipo`, `status`, `valor`, `categoria`, `cliente`, `servico`, `profissional`, `formaPagamento`, `origem`, `descricao`, `vencimento`, `mesVencimento`, `efetivacao`, `mesEfetivacao`, `entrouEm`, `mesEntrada`. Números: `valor`; datas: `vencimento`, `efetivacao`, `entrouEm`
 - **parcelas** (contas; `tipo`: a_pagar, a_receber; `status`: pendente, pago, cancelado): `tipo`, `status`, `valor`, `descricao`, `pessoa`, `fornecedor`, `vencimento`, `mesVencimento`, `pagamento`, `formaPagamento`. Números: `valor`; datas: `vencimento`, `pagamento`
 - **produtos** (com saldo em estoque; depende de módulo): `produto`, `familia`, `tipo`, `unidade`, `custo`, `precoVenda`, `saldo`, `estoqueMinimo`, `abaixoDoMinimo`, `ativo`. Números: `custo`, `precoVenda`, `saldo`, `estoqueMinimo`; sim/não: `abaixoDoMinimo`, `ativo`
 - **movimentosEstoque** (`tipo`: entrada, saida, ajuste; depende de módulo): `produto`, `tipo`, `quantidadeMovida`, `precoUnitario`, `motivo`, `usuario`, `dataHora`, `data`, `mes`. Números: `quantidadeMovida`, `precoUnitario`; datas: `dataHora`, `data`
@@ -111,6 +111,7 @@ Os relatórios somam pela data do agendamento, como a tela do Gestify. Só as ro
 | 403 `fora_do_alcance` | Rota ou método não liberado | Use só as rotas acima |
 | 403 `modulo_inativo` | O studio não tem esse módulo ativo | Explique isso |
 | 403 `sem_permissao` ou nos relatórios | A pessoa não é administradora | Explique que é só para administradores |
+| 429 `limite_consultas` | Muitas consultas seguidas: até 30 por minuto por pessoa e 120 por studio | Espere os segundos de `Retry-After` e faça menos consultas, mais completas |
 | 404 em horários livres | Nenhum horário disponível no dia | Diga isso e ofereça outro dia |
 
 ## Como responder
