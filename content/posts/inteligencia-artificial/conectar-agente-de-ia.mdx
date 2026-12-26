@@ -96,6 +96,7 @@ O agente consulta o Gestify e responde com os dados do seu studio. O acesso é *
 
 - **Token inválido (erro 401):** ele venceu, foi revogado ou foi copiado incompleto. Gere outro.
 - **Sem permissão (erro 403):** clientes, atendimento e relatórios são só para o perfil Admin, e alguns dados dependem de módulos ativos.
+- **Erro 403 com `error code: 1010`:** o agente está com uma versão antiga da skill. Refaça o passo 3.
 - **O agente não encontra o token:** feche e abra o terminal e o agente.
 - **O agente não usa a skill:** peça "use a skill do Gestify" e confira se o arquivo está na pasta do passo 3.
 
