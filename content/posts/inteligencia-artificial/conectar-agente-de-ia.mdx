@@ -23,8 +23,8 @@ Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
 
 **1. Gere o token**
 
-1. No menu lateral, acesse **Assistente IA**.
-2. Clique em **Acesso para agentes**.
+1. No menu lateral, acesse **Configurações** e abra **Inteligência Artificial**.
+2. Em **Acesso para agentes**, clique em **Gerenciar tokens**.
 3. Dê um nome que ajude a reconhecer o uso, como "Claude do escritório", e clique em **Gerar token**.
 4. Copie o token. Ele começa com `gst_` e **aparece uma única vez**.
 
@@ -90,12 +90,13 @@ O agente consulta o Gestify e responde com os dados do seu studio. O acesso é *
 - Quem tiver o token vê os mesmos dados que você. **Não cole o token na conversa com a IA** nem envie por mensagem.
 - Use um token para cada agente. Assim, você revoga um sem parar os outros.
 - O token vale **60 dias** e não é renovado. Quando vencer, gere outro e repita o passo 2.
-- Perdeu o computador ou desconfia de uso indevido? Em **Acesso para agentes**, clique em **Revogar** e em **Confirmar**. O acesso para na hora.
+- Perdeu o computador ou desconfia de uso indevido? Em **Configurações > Inteligência Artificial**, clique em **Gerenciar tokens**, em **Revogar** e em **Confirmar**. O acesso para na hora.
 
 ### Se algo não funcionar
 
 - **Token inválido (erro 401):** ele venceu, foi revogado ou foi copiado incompleto. Gere outro.
 - **Sem permissão (erro 403):** clientes, atendimento e relatórios são só para o perfil Admin, e alguns dados dependem de módulos ativos.
+- **Erro 403 com `error code: 1010`:** o agente está com uma versão antiga da skill. Refaça o passo 3.
 - **O agente não encontra o token:** feche e abra o terminal e o agente.
 - **O agente não usa a skill:** peça "use a skill do Gestify" e confira se o arquivo está na pasta do passo 3.
 

@@ -11,7 +11,7 @@ Consulta de um estúdio no Gestify pela API, com o acesso da pessoa que criou o 
 
 - Endereço: `https://api.gestify.app.br`. Se a variável `GESTIFY_API` existir, use o endereço dela.
 - Token: variável de ambiente `GESTIFY_TOKEN` (começa com `gst_` e vale 60 dias).
-- Cabeçalho em toda chamada: `Authorization: Bearer <token>`.
+- Cabeçalhos em toda chamada: `Authorization: Bearer <token>` e `User-Agent: gestify-agente/1.0`. Sem o segundo, o acesso pode ser recusado antes de chegar ao Gestify, por exemplo no `urllib` do Python.
 
 No PowerShell, use `curl.exe` e `$env:GESTIFY_TOKEN`, e envie o corpo JSON de um arquivo (`--data-binary "@consulta.json"`).
 
@@ -26,7 +26,7 @@ No PowerShell, use `curl.exe` e `$env:GESTIFY_TOKEN`, e envie o corpo JSON de um
 Prefira esta rota. Uma chamada filtra, conta, soma, ordena e devolve só o resultado: não baixe listas para contar você mesmo. Exemplo, os 10 clientes que mais agendaram no ano:
 
 ```bash
-curl -sS "${GESTIFY_API:-https://api.gestify.app.br}/api/consultas" \
+curl -sS -A "gestify-agente/1.0" "${GESTIFY_API:-https://api.gestify.app.br}/api/consultas" \
   -H "Authorization: Bearer $GESTIFY_TOKEN" -H "Content-Type: application/json" \
   --data-binary @- <<'JSON'
 {
@@ -95,7 +95,7 @@ Rotas `GET`, com os parâmetros na URL:
 | Desempenho por profissional (só admin) | `/api/relatorios/profissionais` | `dataInicio`, `dataFim` |
 
 ```bash
-curl -sS -G "${GESTIFY_API:-https://api.gestify.app.br}/api/agendamentos/disponibilidade" \
+curl -sS -G -A "gestify-agente/1.0" "${GESTIFY_API:-https://api.gestify.app.br}/api/agendamentos/disponibilidade" \
   -H "Authorization: Bearer $GESTIFY_TOKEN" -d profissionalId=1 -d servicoId=1 -d data=2026-12-28
 ```
 
@@ -107,6 +107,7 @@ Os relatórios somam pela data do agendamento, como a tela do Gestify. Só as ro
 |---|---|---|
 | 400 `consulta_invalida` | Pedido com assunto, campo, filtro ou valor não aceito | Leia `message`, que diz o que é aceito, e corrija |
 | 401 | Token inválido, vencido, revogado ou sem acesso | Peça para gerar outro no Gestify |
+| 403 com `error code: 1010` | Faltou o cabeçalho `User-Agent` | Envie `User-Agent: gestify-agente/1.0` e repita. O token não é o problema |
 | 403 `fora_do_alcance` | Rota ou método não liberado | Use só as rotas acima |
 | 403 `modulo_inativo` | O studio não tem esse módulo ativo | Explique isso |
 | 403 `sem_permissao` ou nos relatórios | A pessoa não é administradora | Explique que é só para administradores |
