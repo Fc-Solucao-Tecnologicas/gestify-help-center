@@ -16,7 +16,7 @@ Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
 
 - O módulo **Assistente IA** precisa estar ativo no seu studio. Se ele não aparece no menu, fale com o suporte.
 - Você precisa de um agente que rode comandos no seu computador, como o **Claude Code** ou o **OpenCode**.
-- O agente vê o mesmo que você: o **Admin** consulta todos os dados do studio, e o **Profissional**, só a própria agenda e o próprio financeiro, além de serviços, equipe e estoque.
+- O agente vê só o que você marcar ao gerar o token, e nunca mais do que você: o **Admin** pode liberar todos os dados do studio, e o **Profissional**, só a própria agenda e o próprio financeiro, além de serviços, equipe e estoque.
 - Os dados consultados, como nomes de clientes, valores e mensagens do atendimento, são enviados ao provedor de IA que o seu agente usa.
 
 ### Passo a passo
@@ -25,8 +25,20 @@ Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
 
 1. No menu lateral, acesse **Configurações** e abra **Inteligência Artificial**.
 2. Em **Acesso para agentes**, clique em **Gerenciar tokens**.
-3. Dê um nome que ajude a reconhecer o uso, como "Claude do escritório", e clique em **Gerar token**.
-4. Copie o token. Ele começa com `gst_` e **aparece uma única vez**.
+3. Dê um nome que ajude a reconhecer o uso, como "Claude do escritório", e marque **o que este token pode ver**. Veja a tabela abaixo.
+4. Clique em **Gerar token**.
+5. Copie o token. Ele começa com `gst_` e **aparece uma única vez**.
+
+| Permissão | O que o agente vê | Já vem marcada? |
+|---|---|---|
+| **Agenda** | Agendamentos (sem os valores), horários livres, serviços e profissionais | Sim |
+| **Clientes** (só Admin) | Cadastro e pets, sem telefone | Sim |
+| **Financeiro e relatórios** | Lançamentos, contas, faturamento e valores dos agendamentos | Não |
+| **Estoque e compras** | Produtos, movimentos, notas e fornecedores | Não |
+| **Atendimento** (só Admin) | Pedidos, conversas e mensagens do WhatsApp | Não |
+| **Contato dos clientes** (só Admin) | Telefone e se a pessoa aceita WhatsApp | Não |
+
+Aparecem só as permissões do seu perfil e dos módulos ativos. Para mudar depois, clique em **Editar permissões** na lista de tokens: não precisa gerar outro. Tokens criados antes das permissões aparecem como **Acesso completo, sem contato**.
 
 **2. Guarde o token no computador**
 
@@ -80,22 +92,26 @@ Abra o agente e pergunte, por exemplo:
 - Quem não aparece há mais de 60 dias?
 - Quais conversas do atendimento estão sem resposta?
 - Como foi o faturamento deste mês comparado ao anterior?
+- Quem está com pagamento vencido e qual o telefone? (precisa de **Financeiro** e **Contato**)
 
 ### Resultado esperado
 
-O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**: ele não cria, altera nem cancela nada. CPF, telefone, e-mail e observações do cadastro não ficam disponíveis para o agente, mas as mensagens do atendimento aparecem como foram escritas.
+O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**: ele não cria, altera nem cancela nada. CPF, e-mail e observações do cadastro não ficam disponíveis para o agente, e o telefone só aparece com a permissão **Contato dos clientes**. Já as mensagens do atendimento aparecem como foram escritas.
 
 ### Cuide do seu token
 
 - Quem tiver o token vê os mesmos dados que você. **Não cole o token na conversa com a IA** nem envie por mensagem.
 - Use um token para cada agente. Assim, você revoga um sem parar os outros.
+- Marque só o necessário. O telefone dos clientes vai para o provedor de IA do agente: libere **Contato** apenas se tiver autorização para isso.
+- Evite juntar **Contato** e **Atendimento** no mesmo token. Uma mensagem de cliente pode tentar convencer o agente a revelar contatos.
 - O token vale **60 dias** e não é renovado. Quando vencer, gere outro e repita o passo 2.
 - Perdeu o computador ou desconfia de uso indevido? Em **Configurações > Inteligência Artificial**, clique em **Gerenciar tokens**, em **Revogar** e em **Confirmar**. O acesso para na hora.
 
 ### Se algo não funcionar
 
 - **Token inválido (erro 401):** ele venceu, foi revogado ou foi copiado incompleto. Gere outro.
-- **Sem permissão (erro 403):** clientes, atendimento e relatórios são só para o perfil Admin, e alguns dados dependem de módulos ativos.
+- **O agente diz que falta uma permissão (erro 403):** abra **Configurações > Inteligência Artificial**, clique em **Gerenciar tokens** e em **Editar permissões**.
+- **Sem acesso (erro 403):** clientes, atendimento e relatórios são só para o perfil Admin, e alguns dados dependem de módulos ativos.
 - **Erro 403 com `error code: 1010`:** o agente está com uma versão antiga da skill. Refaça o passo 3.
 - **O agente não encontra o token:** feche e abra o terminal e o agente.
 - **O agente não usa a skill:** peça "use a skill do Gestify" e confira se o arquivo está na pasta do passo 3.
