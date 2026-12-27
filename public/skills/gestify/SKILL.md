@@ -21,6 +21,19 @@ No PowerShell, use `curl.exe` e `$env:GESTIFY_TOKEN`, e envie o corpo JSON de um
 - Só o envie para o endereço do Gestify acima.
 - Se a variável não existir, peça para a pessoa configurá-la seguindo https://ajuda.gestify.app.br/inteligencia-artificial/conectar-agente-de-ia. Não peça para colar o token na conversa.
 
+### O que o token pode ver
+
+Quem cria o token marca as permissões. Se faltar uma, a resposta é 403 `sem_permissao_token`, e a `message` diz qual: explique à pessoa, sem tentar outro caminho.
+
+| Permissão | Libera |
+|---|---|
+| Agenda | `agendamentos` (sem `valor`), `servicos`, `profissionais` e horários livres |
+| Clientes | `clientes` e `pets` |
+| Financeiro e relatórios | `lancamentos`, `parcelas`, relatórios e o `valor` de `agendamentos` |
+| Estoque e compras | `produtos`, `movimentosEstoque`, `compras` e `fornecedores` |
+| Atendimento | `pedidos`, `conversas` e `mensagens` |
+| Contato dos clientes | `telefone` e `aceitaWhatsapp` em `clientes`, `lancamentos` e `parcelas` (só admin) |
+
 ## Consulta de dados: `POST /api/consultas`
 
 Prefira esta rota. Uma chamada filtra, conta, soma, ordena e devolve só o resultado: não baixe listas para contar você mesmo. Exemplo, os 10 clientes que mais agendaram no ano:
@@ -70,6 +83,28 @@ Campo sem tipo indicado é texto. Campos sim/não aceitam `true` ou `false`.
 - **mensagens** (mensagens do WhatsApp; `direcao`: entrada = do cliente, saida = do studio; só admin; depende de módulo): `conversa`, `cliente`, `direcao`, `texto`, `tipo`, `atendente`, `status`, `dataHora`, `data`, `mes`, `diaSemana`, `hora`. Números: `conversa`; datas: `dataHora`, `data`
 - **pets** (`sexo`: M, F; só admin; depende de módulo): `pet`, `tutor`, `raca`, `sexo`, `idade`, `peso`. Números: `idade`, `peso`
 
+### Lista de cobrança
+
+Com as permissões Financeiro e Contato, uma consulta traz quem está devendo e o telefone. Troque a data pela de hoje:
+
+```json
+{
+  "assunto": "lancamentos",
+  "campos": ["cliente", "telefone", "aceitaWhatsapp", "descricao", "valor", "vencimento"],
+  "filtros": [
+    { "campo": "tipo", "operador": "igual", "valor": "entrada" },
+    { "campo": "status", "operador": "igual", "valor": "pendente" },
+    { "campo": "vencimento", "operador": "menor_igual", "valor": "AAAA-MM-DD" }
+  ],
+  "ordenarPor": "vencimento"
+}
+```
+
+- Para contas a receber, use `parcelas` com `tipo` igual a `a_receber` e `pessoa` no lugar de `cliente`.
+- Lançamento sem agendamento sai sem cliente e sem telefone.
+- `aceitaWhatsapp` igual a `false`: não sugira mensagem de WhatsApp para essa pessoa. Avise e sugira ligar.
+- Peça `telefone` só quando a tarefa precisar dele. Você monta a lista e o texto; quem envia é a pessoa.
+
 ### Atenção
 
 - Datas em `AAAA-MM-DD` e meses em `AAAA-MM`, já no horário de Brasília.
@@ -79,7 +114,7 @@ Campo sem tipo indicado é texto. Campos sim/não aceitam `true` ou `false`.
 - Listas saem da data mais antiga para a mais nova. Para as mais recentes, use `ordenarPor` com `decrescente: true`.
 - Para ler uma conversa, busque o número dela em `conversas` e filtre `mensagens` por `conversa`. Cada `texto` sai com até 500 letras. Foto e áudio aparecem só como `[imagem]` e `[áudio]`.
 - Você não envia mensagens: só lê. Sugira o texto, e a pessoa responde pelo Gestify.
-- CPF, telefone, e-mail e observações não têm campo próprio. Se aparecerem no texto de uma mensagem, não os repita sem necessidade.
+- CPF, e-mail e observações não têm campo próprio, e o telefone só sai com a permissão Contato. Se aparecerem no texto de uma mensagem, não os repita sem necessidade.
 
 ## Horários livres e relatórios
 
@@ -108,6 +143,7 @@ Os relatórios somam pela data do agendamento, como a tela do Gestify. Só as ro
 | 400 `consulta_invalida` | Pedido com assunto, campo, filtro ou valor não aceito | Leia `message`, que diz o que é aceito, e corrija |
 | 401 | Token inválido, vencido, revogado ou sem acesso | Peça para gerar outro no Gestify |
 | 403 com `error code: 1010` | Faltou o cabeçalho `User-Agent` | Envie `User-Agent: gestify-agente/1.0` e repita. O token não é o problema |
+| 403 `sem_permissao_token` | O token não tem a permissão citada em `message` | Diga qual falta. A pessoa libera em Configurações > Inteligência Artificial, sem gerar outro token |
 | 403 `fora_do_alcance` | Rota ou método não liberado | Use só as rotas acima |
 | 403 `modulo_inativo` | O studio não tem esse módulo ativo | Explique isso |
 | 403 `sem_permissao` ou nos relatórios | A pessoa não é administradora | Explique que é só para administradores |
