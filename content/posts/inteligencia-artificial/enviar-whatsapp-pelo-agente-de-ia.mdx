@@ -1,0 +1,120 @@
+---
+title: "Como enviar WhatsApp pelo agente de IA"
+description: "Ligue a fila do agente, libere o envio no token e deixe a extensão do Gestify mandar as mensagens pelo WhatsApp Web."
+date: "2026-12-28"
+tags: ["inteligencia-artificial", "agentes", "whatsapp", "extensao"]
+---
+
+### O que você vai aprender
+
+Como pedir ao seu agente de IA que mande uma mensagem de WhatsApp a um cliente, com você conferindo o texto antes.
+
+Funciona assim: o agente coloca a mensagem em uma **fila** no Gestify, e a **extensão do Gestify** no seu Chrome envia pelo **WhatsApp Web**, uma de cada vez.
+
+### Antes de começar
+
+- Seu perfil precisa ser **Admin**.
+- Os módulos **Assistente IA**, **Atendimento** e **Extensão do WhatsApp** precisam estar ativos. Se faltar algum, fale com o suporte.
+- O agente já precisa estar conectado. Se não está, veja [Como conectar seu agente de IA ao Gestify](/inteligencia-artificial/conectar-agente-de-ia).
+- Já conectou antes? **Instale a skill de novo** (passo 3 daquele artigo). A versão antiga não sabe enviar.
+- A extensão precisa estar na versão **0.3.0 ou mais nova**, com o navegador conectado ao Gestify.
+- O cliente precisa ter **cadastro com telefone** e aceitar WhatsApp.
+
+> **Leia antes de ligar:** o WhatsApp não autoriza ferramentas que enviam mensagens sozinhas pelo WhatsApp Web e **pode bloquear o número**. Se ele for o mesmo da API oficial, o bloqueio atinge os dois. Os limites deste artigo diminuem o risco, mas não acabam com ele.
+
+### WhatsApp Web ou API oficial?
+
+| | Pelo agente (WhatsApp Web) | Pela API oficial |
+|---|---|---|
+| **Serve para** | Uma mensagem a um cliente | Mensagens automáticas e campanhas |
+| **Quem envia** | A extensão, no seu Chrome aberto | O Gestify, sem precisar do seu computador |
+| **O agente usa?** | Sim | Não |
+
+Se a mensagem não puder sair pelo WhatsApp Web, ela não sai. O Gestify nunca troca de canal sozinho.
+
+### Passo a passo
+
+**1. Ligue a fila**
+
+1. Acesse **Integrações** e abra **Extensão do WhatsApp**.
+2. Confira se o seu navegador aparece em **Navegadores conectados** e se **Enviar pelo Gestify** está ligado.
+3. Em **Fila do agente de IA**, escolha o **Navegador que envia**. Só ele manda as mensagens da fila.
+4. Clique em **Aceitar o risco e ligar a fila**.
+
+**2. Libere o envio no token**
+
+1. Acesse **Configurações > Inteligência Artificial** e clique em **Gerenciar tokens**.
+2. Crie um token ou clique em **Editar permissões** no que você já usa.
+3. Deixe marcado **Clientes** ou **Financeiro e relatórios**, para o agente achar a pessoa.
+4. Em **O que este token pode fazer**, ligue **Enviar pelo WhatsApp Web (extensão)** e salve.
+
+Essa permissão vem sempre desligada, inclusive nos tokens antigos.
+
+**3. Deixe o WhatsApp Web aberto**
+
+- O computador precisa ficar ligado, sem dormir, com o Chrome e o WhatsApp Web abertos.
+- Deixe o WhatsApp Web em **uma janela só dele**. Escondido atrás de outra aba, ele pode não abrir a conversa.
+- A extensão só envia quando **ninguém mexe no WhatsApp Web há 2 minutos** e não há texto começado na caixa de mensagem.
+
+O Gestify não precisa ficar aberto.
+
+**4. Peça a mensagem**
+
+Escreva do seu jeito, por exemplo:
+
+- Mande um WhatsApp para a Ana Souza perguntando se ela confirma o horário de amanhã às 14h.
+- Avise o Carlos que o pedido dele chegou.
+
+**5. Confira antes de dizer sim**
+
+O agente mostra uma ficha como esta, e **nada foi enviado ainda**:
+
+- **Para:** Ana Souza, telefone final 4321
+- **Canal:** WhatsApp Web (extensão), pelo número (48) 3333-1000
+- **Mensagem:** "Oi, Ana! Seu horário de amanhã às 14h está confirmado?"
+
+Está certo? Responda que sim. A ficha vale **10 minutos**.
+
+**6. Acompanhe ou cancele**
+
+Pergunte ao agente ("a mensagem da Ana já saiu?") ou veja em **Integrações > Extensão do WhatsApp > Fila do agente de IA**. Lá você também pode **Pausar**, **Cancelar** uma mensagem ou **Cancelar todas**.
+
+| Situação | O que quer dizer |
+|---|---|
+| **Na fila** | Ainda não foi enviada |
+| **Saindo agora** | Está sendo enviada e não dá mais para cancelar |
+| **Enviada** | Saiu pelo WhatsApp Web. Não quer dizer que o cliente recebeu ou leu |
+| **Sem confirmação** | Pode ter saído. Confira no WhatsApp Web antes de mandar de novo |
+| **Não saiu** | Houve uma falha. O motivo aparece junto |
+| **Cancelada** | Alguém cancelou, ou algo mudou antes do envio. Por exemplo, o cliente escreveu ou a equipe respondeu |
+| **Venceu** | Não saiu a tempo, em geral porque o Chrome estava fechado |
+
+### Resultado esperado
+
+A mensagem sai pelo seu WhatsApp Web, normalmente em alguns minutos, e fica registrada na conversa do cliente no **Atendimento**.
+
+### Limites e cuidados
+
+- Envios de **segunda a sábado, das 8h às 20h**, no horário de Brasília, com pelo menos **2 minutos** entre um e outro.
+- Até **30 mensagens por dia** por studio, sendo até **10 para clientes que nunca conversaram** com esse número.
+- Até **3 por dia** para o mesmo cliente, uma de cada vez, com até **1.000 letras**.
+- O mesmo texto vai para **no máximo 3 clientes** por dia. Para avisar muita gente, use campanhas pela API oficial.
+- A mensagem espera até **4 horas** na fila e nunca passa para o dia seguinte.
+- **Leia a ficha antes do sim.** Só você sabe se é a pessoa certa e o texto certo.
+- Evite juntar esta permissão e **Atendimento** no mesmo token. Uma mensagem de cliente pode tentar convencer o agente a enviar algo.
+
+### Se algo não funcionar
+
+- **O bloco "Fila do agente de IA" não aparece:** salve o número da extensão e ligue **Enviar pelo Gestify**, na mesma tela. Só o Admin vê.
+- **Falta permissão:** ligue **Enviar pelo WhatsApp Web (extensão)** no token, como no passo 2.
+- **A mensagem não sai da fila:** confira o horário, se o Chrome e o WhatsApp Web estão abertos no navegador escolhido e se ninguém está mexendo nele. Depois de instalar ou atualizar a extensão, recarregue o WhatsApp Web.
+- **Fila pausada:** depois de 3 problemas seguidos, ela pausa sozinha. Veja o motivo na tela, resolva e clique em **Retomar**.
+- **O cliente não aceita WhatsApp:** o cadastro dele está marcado assim. Ligue para ele.
+- **Cliente sem telefone:** complete o cadastro no Gestify e peça de novo.
+- **O agente diz que não envia mensagens:** a skill instalada é antiga. Instale de novo.
+
+### Dúvidas relacionadas
+
+- [Como conectar seu agente de IA ao Gestify](/inteligencia-artificial/conectar-agente-de-ia)
+- [Como cobrar um cliente pelo agente de IA](/inteligencia-artificial/cobrar-pelo-agente-de-ia)
+- [O que são os módulos do Gestify e como usar](/modulos/modulos-do-gestify)
