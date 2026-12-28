@@ -2,7 +2,18 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { MDXRemote } from "next-mdx-remote/rsc";
+import type { ComponentProps } from "react";
+import remarkGfm from "remark-gfm";
 import { getAllPosts, getPostBySlug } from "@/lib/posts";
+
+// Tabela larga rola de lado no celular, sem empurrar a página.
+function TabelaRolavel(props: ComponentProps<"table">) {
+  return (
+    <div className="overflow-x-auto" role="region" aria-label="Tabela" tabIndex={0}>
+      <table {...props} />
+    </div>
+  );
+}
 
 export function generateStaticParams() {
   return getAllPosts().map((post) => ({
@@ -76,7 +87,11 @@ export default function PostPage({
       )}
 
       <div className="prose prose-lg mt-10 max-w-none">
-        <MDXRemote source={post.content} />
+        <MDXRemote
+          source={post.content}
+          options={{ mdxOptions: { remarkPlugins: [remarkGfm] } }}
+          components={{ table: TabelaRolavel }}
+        />
       </div>
 
       {post.tags.length > 0 && (
