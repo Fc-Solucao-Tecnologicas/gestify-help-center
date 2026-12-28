@@ -1,0 +1,92 @@
+---
+title: "Como cobrar um cliente pelo agente de IA"
+description: "Libere as cobranças no token, peça o PIX ao agente, confira a ficha do cliente e acompanhe o pagamento."
+date: "2026-12-28"
+tags: ["inteligencia-artificial", "agentes", "cobranca", "pix"]
+---
+
+### O que você vai aprender
+
+Como pedir ao seu agente de IA que gere uma cobrança **PIX** na conta Asaas do studio, com você conferindo o cliente e o valor antes.
+
+### Antes de começar
+
+- Seu perfil precisa ser **Admin**.
+- O agente já precisa estar conectado. Se não está, veja [Como conectar seu agente de IA ao Gestify](/inteligencia-artificial/conectar-agente-de-ia).
+- Já conectou antes? **Instale a skill de novo** (passo 3 daquele artigo). A versão antiga não sabe cobrar.
+- O studio precisa ter uma conta Asaas configurada, e o cliente precisa ter **nome e CPF** no cadastro.
+
+### Passo a passo
+
+**1. Libere as cobranças no token**
+
+1. Acesse **Configurações > Inteligência Artificial** e clique em **Gerenciar tokens**.
+2. Crie um token ou clique em **Editar permissões** no que você já usa.
+3. Deixe marcado **Clientes** ou **Financeiro e relatórios**, para o agente achar a pessoa.
+4. Em **O que este token pode fazer**, ligue **Cobranças no Asaas** e salve.
+
+Essa permissão vem sempre desligada, inclusive nos tokens antigos.
+
+**2. Peça a cobrança**
+
+Escreva do seu jeito, por exemplo:
+
+- Cobre R$ 150,00 da Ana Souza pelo corte de 20/12.
+- Quem está devendo? Gere o PIX da primeira da lista.
+
+Para cobrar um **agendamento que já está em aberto**, deixe isso claro e marque também **Financeiro e relatórios** no token. Assim, quando o cliente pagar, o Gestify dá baixa nessa dívida sozinho.
+
+**3. Confira antes de dizer sim**
+
+O agente mostra uma ficha como esta, e **nada foi cobrado ainda**:
+
+- **Cliente:** Ana Souza, telefone final 4321, CPF final 09
+- **Último atendimento:** Corte, em 20/12/2026
+- **Valor:** R$ 150,00
+- **Taxas:** R$ 5,74
+- **O studio recebe:** R$ 144,26
+- **Conta:** Asaas - Studio
+
+O valor que você pede é o que o cliente paga, e as taxas saem dele. O exemplo usa a taxa de 2,6% do Gestify.
+
+Se houver outro cliente com o mesmo nome, o agente mostra os dois. Confira o final do telefone e do CPF. Está certo? Responda que sim. A ficha vale **10 minutos**.
+
+**4. Envie o PIX ao cliente**
+
+O agente devolve o código **copia e cola**. Quem envia é você: o Gestify e o Asaas não mandam nada ao cliente. O PIX vence no dia seguinte.
+
+**5. Acompanhe ou cancele**
+
+- A Ana já pagou?
+- Me passe de novo o PIX da Ana.
+- Cancele a cobrança da Ana.
+
+Só dá para cancelar o que ainda não foi pago. Cancelar o PIX não apaga a dívida do cliente.
+
+### Resultado esperado
+
+Quando o cliente paga, o valor entra no **Financeiro**. Se a cobrança era de um agendamento em aberto, o Gestify dá baixa nele, sem lançar duas vezes.
+
+### Limites e cuidados
+
+- Cada cobrança vai de **R$ 5,00 a R$ 1.000,00**, com até **20 por dia** por pessoa, somando todos os seus tokens.
+- O dinheiro cai na mesma conta que a tela de cobrança já traz escolhida para você. O agente não escolhe a conta.
+- **Leia a ficha antes do sim.** O Gestify confere se a cobrança é igual à ficha, mas só você sabe se é a pessoa certa.
+- Evite juntar **Cobranças** e **Atendimento** no mesmo token. Uma mensagem de cliente pode tentar convencer o agente a cobrar alguém.
+- Se o agente ficar sem resposta, peça para ele **consultar a mesma cobrança**, e não criar outra.
+- Deu baixa à mão com o PIX ainda em aberto? Cancele o PIX, porque o cliente ainda pode pagar.
+
+### Se algo não funcionar
+
+- **Falta permissão:** ligue **Cobranças no Asaas** no token, como no passo 1.
+- **Cliente sem CPF ou sem nome:** complete o cadastro no Gestify e peça de novo. Não passe o CPF na conversa.
+- **Já existe uma cobrança parecida:** há um PIX em aberto, das últimas 24 horas, com o mesmo cliente e valor. Peça o código dele ou confirme que quer mesmo outro.
+- **O preparo venceu:** passaram os 10 minutos. Peça de novo.
+- **Cobrança indefinida:** o Asaas não respondeu. Espere alguns minutos e peça para consultar.
+- **Paga em dobro:** o cliente pagou uma dívida que já tinha baixa. Confira se ele pagou duas vezes.
+
+### Dúvidas relacionadas
+
+- [Como conectar seu agente de IA ao Gestify](/inteligencia-artificial/conectar-agente-de-ia)
+- [Entendendo os lançamentos financeiros](/financeiro/lancamentos-financeiros)
+- [Contas bancárias](/financeiro/contas-bancarias)

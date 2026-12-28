@@ -7,7 +7,7 @@ tags: ["inteligencia-artificial", "agentes", "integracoes"]
 
 ### O que você vai aprender
 
-Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
+Como dar a um agente de IA acesso ao Gestify para **consultar** os seus dados e, se você liberar, [cobrar por PIX](/inteligencia-artificial/cobrar-pelo-agente-de-ia). São dois itens:
 
 - **Token de acesso:** a chave pessoal que identifica você. Também é chamada de PAT.
 - **Skill do Gestify:** um arquivo de instruções que ensina o agente a consultar o seu studio.
@@ -25,11 +25,11 @@ Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
 
 1. No menu lateral, acesse **Configurações** e abra **Inteligência Artificial**.
 2. Em **Acesso para agentes**, clique em **Gerenciar tokens**.
-3. Dê um nome que ajude a reconhecer o uso, como "Claude do escritório", e marque **o que este token pode ver**. Veja a tabela abaixo.
+3. Dê um nome que ajude a reconhecer o uso, como "Claude do escritório", e marque **o que este token pode ver**. Cobranças ficam à parte, em **O que este token pode fazer**. Veja a tabela abaixo.
 4. Clique em **Gerar token**.
 5. Copie o token. Ele começa com `gst_` e **aparece uma única vez**.
 
-| Permissão | O que o agente vê | Já vem marcada? |
+| Permissão | O que o agente vê ou faz | Já vem marcada? |
 |---|---|---|
 | **Agenda** | Agendamentos (sem os valores), horários livres, serviços e profissionais | Sim |
 | **Clientes** (só Admin) | Cadastro e pets, sem telefone | Sim |
@@ -37,8 +37,9 @@ Como dar a um agente de IA acesso de **consulta** ao Gestify. São dois itens:
 | **Estoque e compras** | Produtos, movimentos, notas e fornecedores | Não |
 | **Atendimento** (só Admin) | Pedidos, conversas e mensagens do WhatsApp | Não |
 | **Contato dos clientes** (só Admin) | Telefone e se a pessoa aceita WhatsApp | Não |
+| **Cobranças no Asaas** (só Admin) | Cria, consulta e cancela cobranças PIX | Não |
 
-Aparecem só as permissões do seu perfil e dos módulos ativos. Para mudar depois, clique em **Editar permissões** na lista de tokens: não precisa gerar outro. Tokens criados antes das permissões aparecem como **Acesso completo, sem contato**.
+Aparecem só as permissões do seu perfil e dos módulos ativos. Para mudar depois, clique em **Editar permissões** na lista de tokens: não precisa gerar outro. Tokens criados antes das permissões aparecem como **Acesso completo, sem contato** e não cobram, a não ser que você edite.
 
 **2. Guarde o token no computador**
 
@@ -96,11 +97,11 @@ Abra o agente e pergunte, por exemplo:
 
 ### Resultado esperado
 
-O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**: ele não cria, altera nem cancela nada. CPF, e-mail e observações do cadastro não ficam disponíveis para o agente, e o telefone só aparece com a permissão **Contato dos clientes**. Já as mensagens do atendimento aparecem como foram escritas.
+O agente consulta o Gestify e responde com os dados do seu studio. O acesso é **só de leitura**, a não ser que você libere **Cobranças no Asaas**: fora as cobranças PIX, ele não cria, altera nem cancela nada. CPF, e-mail e observações do cadastro não ficam disponíveis para o agente (ao cobrar, ele vê só os 2 últimos números do CPF e os 4 últimos do telefone), e o telefone só aparece com a permissão **Contato dos clientes**. Já as mensagens do atendimento aparecem como foram escritas.
 
 ### Cuide do seu token
 
-- Quem tiver o token vê os mesmos dados que você. **Não cole o token na conversa com a IA** nem envie por mensagem.
+- Quem tiver o token pode fazer tudo o que você marcou nele. **Não cole o token na conversa com a IA** nem envie por mensagem.
 - Use um token para cada agente. Assim, você revoga um sem parar os outros.
 - Marque só o necessário. O telefone dos clientes vai para o provedor de IA do agente: libere **Contato** apenas se tiver autorização para isso.
 - Evite juntar **Contato** e **Atendimento** no mesmo token. Uma mensagem de cliente pode tentar convencer o agente a revelar contatos.
@@ -113,11 +114,13 @@ O agente consulta o Gestify e responde com os dados do seu studio. O acesso é *
 - **O agente diz que falta uma permissão (erro 403):** abra **Configurações > Inteligência Artificial**, clique em **Gerenciar tokens** e em **Editar permissões**.
 - **Sem acesso (erro 403):** clientes, atendimento e relatórios são só para o perfil Admin, e alguns dados dependem de módulos ativos.
 - **Erro 403 com `error code: 1010`:** o agente está com uma versão antiga da skill. Refaça o passo 3.
+- **O agente não sabe cobrar:** a skill instalada é antiga. Refaça o passo 3 e confira a permissão **Cobranças no Asaas**.
 - **O agente não encontra o token:** feche e abra o terminal e o agente.
 - **O agente não usa a skill:** peça "use a skill do Gestify" e confira se o arquivo está na pasta do passo 3.
 
 ### Dúvidas relacionadas
 
+- [Como cobrar um cliente pelo agente de IA](/inteligencia-artificial/cobrar-pelo-agente-de-ia)
 - [Diferença entre Admin e Profissional](/equipe/admin-vs-profissional)
 - [O que são os módulos do Gestify e como usar](/modulos/modulos-do-gestify)
 - [Relatórios](/painel/relatorios)
