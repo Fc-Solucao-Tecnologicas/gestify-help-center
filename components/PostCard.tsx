@@ -7,6 +7,8 @@ function formatDate(iso: string) {
     day: "2-digit",
     month: "short",
     year: "numeric",
+    // A data do artigo não tem hora: sem isto, no Brasil ela volta um dia.
+    timeZone: "UTC",
   }).format(new Date(iso));
 }
 
