@@ -1,2 +1,2 @@
-// Endereços do site institucional usados no cabeçalho e no rodapé.
-export const SITE = "https://gestify.app.br";
+// Endereço do site institucional usado no cabeçalho e no rodapé. Definido no next.config.mjs.
+export const SITE = process.env.SITE_URL as string;
