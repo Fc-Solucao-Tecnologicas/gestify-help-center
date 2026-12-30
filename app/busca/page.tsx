@@ -1,4 +1,5 @@
 import { getAllPosts } from "@/lib/posts";
+import { Abertura } from "@/components/Abertura";
 import { SearchBox } from "@/components/SearchBox";
 
 export const metadata = {
@@ -9,14 +10,11 @@ export default function BuscaPage() {
   const posts = getAllPosts();
 
   return (
-    <div className="mx-auto max-w-5xl px-6 pb-20 pt-28">
-      <h1
-        className="mb-8 text-[30px] font-extrabold tracking-tight text-zinc-100"
-        style={{ letterSpacing: "-0.03em" }}
-      >
-        Buscar artigos
-      </h1>
-      <SearchBox posts={posts} />
-    </div>
+    <>
+      <Abertura titulo="Buscar artigos" />
+      <div className="wrap py-10 md:py-14">
+        <SearchBox posts={posts} />
+      </div>
+    </>
   );
 }

@@ -14,23 +14,21 @@ export function PostCard({ post }: { post: PostMeta }) {
   return (
     <Link
       href={`/${post.categoriaSlug}/${post.slug}`}
-      className="card group block p-5 transition-all hover:-translate-y-0.5 hover:border-accent/30"
+      className="card group block p-5 transition-colors md:p-6 hover:border-verde"
     >
-      <div className="mb-3 flex items-center justify-between gap-3">
-        <span className="tag text-[10px]">
-          {post.categoria}
-        </span>
-        <time dateTime={post.date} className="text-[11px] text-zinc-600">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
+        <span className="tag">{post.categoria}</span>
+        <time dateTime={post.date} className="whitespace-nowrap font-numero text-[12px] font-medium text-ink-2">
           {formatDate(post.date)}
         </time>
       </div>
 
-      <h3 className="text-[15px] font-semibold leading-snug text-zinc-200 transition-colors group-hover:text-accent">
+      <h3 className="text-[19px] leading-[1.3] transition-colors group-hover:text-verde">
         {post.title}
       </h3>
 
       {post.description && (
-        <p className="mt-2 text-[13px] leading-relaxed text-zinc-600">
+        <p className="mt-2 text-[15px] text-ink-2">
           {post.description}
         </p>
       )}
